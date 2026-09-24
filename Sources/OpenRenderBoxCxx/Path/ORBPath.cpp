@@ -284,7 +284,7 @@ ORBPath ORBPathMakeWithCGPath(CGPathRef cgPath) {
     }
     CFRetain(cgPath);
     return ORBPath {
-        reinterpret_cast<ORBPathStorage *>(const_cast<CGPath *>(cgPath)),
+        reinterpret_cast<ORBPathStorage *>(const_cast<CGMutablePathRef>(cgPath)),
         &ORBPathCGPathCallbacks,
     };
 }
